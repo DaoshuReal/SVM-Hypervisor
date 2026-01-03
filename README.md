@@ -125,6 +125,10 @@ memory is no longer visible from the guest's perspective after NPT remapping.
 - Not hardened against detection
 - Not designed for anti-cheat evasion and is most likely detected
 - Makes several assumptions about system state
+- **Page splitting is experimental and partially unreliable**  
+  In some cases, pages that are split from large NPT mappings (1GB → 2MB → 4KB) may fail to hide correctly or remain visible to the guest.  
+  I believe this is likely related to incomplete or incorrect TLB flushing after NPT updates, particularly across processors.  
+  This is a known limitation of the current implementation that can be fixed relatively easily.
 
 Some implementation choices are intentionally simple or unconventional in order to keep the project approachable.
 
