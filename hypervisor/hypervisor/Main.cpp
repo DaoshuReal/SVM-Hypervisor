@@ -2,6 +2,7 @@
 
 #include "Core/Protection/Protection.h"
 #include "Core/Hypervisor/SVM/SVM.h"
+#include "Core/Config.h"
 
 #include "Logger/Logger.h"
 
@@ -15,11 +16,13 @@ NTSTATUS DriverEntry()
 		return STATUS_UNSUCCESSFUL;
 	}
 
+#if NESTED_PAGING
 	if (!Protection::Preallocate())
 	{
 		Logger::Log("ERROR", "Failed To Preallocate Hypervisor Pages\n");
 		return STATUS_UNSUCCESSFUL;
 	}
+#endif
 
 	HANDLE threadHandle;
 	NTSTATUS status = PsCreateSystemThread(&threadHandle, THREAD_ALL_ACCESS, nullptr, nullptr, nullptr, SVM::StartVirtualization, nullptr);

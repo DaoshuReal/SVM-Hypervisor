@@ -4,6 +4,7 @@
 #include "../../../../../../Logger/Logger.h"
 #include "../../Exceptions/Exceptions.h"
 #include "../../../SVM.h"
+#include "../../../../../Config.h"
 
 #include "Data.h"
 
@@ -11,11 +12,13 @@ namespace VMCall
 {
 	void HandleProtectHypervisor(const PVIRTUAL_PROCESSOR_DATA vpData, const PGUEST_CONTEXT guestContext)
 	{
+#if NESTED_PAGING
 		if (Protection::HideSelf(vpData))
 		{
 			guestContext->VpRegs->Rax = Data::ErrorCodes::Success;
 			return;
 		}
+#endif
 
 		guestContext->VpRegs->Rax = Data::ErrorCodes::Failed;
 	}
